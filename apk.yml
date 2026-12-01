@@ -1,0 +1,21 @@
+name: Gerar APK
+
+on:
+  workflow_dispatch:
+
+env:
+  UV_PYTHON: "3.14"
+  PYTHONUTF8: 1
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run flet build apk --yes --verbose
+      - uses: actions/upload-artifact@v7
+        with:
+          name: viveiro-apk
+          path: build/apk
+          if-no-files-found: error

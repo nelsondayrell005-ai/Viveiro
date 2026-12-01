@@ -1,0 +1,14 @@
+[project]
+name = "viveiro"
+version = "0.1.0"
+description = "Gerenciador de viveiro de mudas"
+requires-python = ">=3.10"
+dependencies = ["flet>=1.0,<2"]
+
+[tool.flet]
+org = "br.com.exemplo"
+product = "Viveiro de Mudas"
+
+
+[dependency-groups]
+dev = ["flet[all]>=1.0,<2"]
